@@ -32,6 +32,8 @@ Using `protoc --decode_raw`, we got output that looked like text garbage:
 }
 ```
 
+![Protobuf Analysis](./pb-file.png)
+
 -   **Field 1**: Was clearly an index (e.g., `1`).
 -   **Field 2**: Looked like meaningful text but made no sense (`!`, `"`, `#`).
 
