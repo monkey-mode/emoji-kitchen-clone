@@ -1,7 +1,7 @@
 "use client";
 
 import { CATEGORIES, EMOJIS } from '@/lib/emojis';
-import { cn, stripVS16 } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { Search } from 'lucide-react';
 import { useState } from 'react';
@@ -63,9 +63,8 @@ export function EmojiPicker({ onSelect, selected, side, validOptions }: EmojiPic
         <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
             <div className="grid grid-cols-[repeat(auto-fill,minmax(3rem,1fr))] gap-1">
                 {displayedEmojis.map((emoji, idx) => {
-                    // Robust check: normalize both sides
-                    const cleanEmoji = stripVS16(emoji);
-                    const isValid = !validOptions || validOptions.some(opt => stripVS16(opt) === cleanEmoji);
+                    // Direct canonical check
+                    const isValid = !validOptions || validOptions.includes(emoji);
                     
                     return (
                         <motion.button

@@ -3,24 +3,42 @@
 import { EmojiPicker } from '@/components/EmojiPicker';
 import { Mixer } from '@/components/Mixer';
 import { VALID_COMBINATIONS } from '@/lib/emojis';
-import { stripVS16 } from '@/lib/utils';
-import { Sparkles } from 'lucide-react';
+import { Dice5, Sparkles, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Home() {
   const [leftEmoji, setLeftEmoji] = useState<string | null>(null);
   const [rightEmoji, setRightEmoji] = useState<string | null>(null);
   
-  // Normalize key for lookup
-  const cleanLeft = leftEmoji ? stripVS16(leftEmoji) : null;
-  const rawOptions = cleanLeft ? VALID_COMBINATIONS[cleanLeft] : null;
+  // Use canonical keys directly
+  const rightOptionsRaw = leftEmoji ? VALID_COMBINATIONS[leftEmoji] : null;
+  const rightOptions = leftEmoji && rightOptionsRaw
+      ? [...rightOptionsRaw, leftEmoji] 
+      : null;
 
-  // Symmetrized graph from protobuf + explicit self-mix allowed
-  const rightOptions = leftEmoji && cleanLeft
-    ? (rawOptions ? [...rawOptions, cleanLeft] : [cleanLeft])
-    : null;
+  // Use canonical keys directly
+  const leftOptionsRaw = rightEmoji ? VALID_COMBINATIONS[rightEmoji] : null;
+  const leftOptions = rightEmoji && leftOptionsRaw
+      ? [...leftOptionsRaw, rightEmoji]
+      : null;
 
-  // Auto-select random emojis on first load could be a nice touch, but let's keep it simple for now.
+  const handleClear = () => {
+    setLeftEmoji(null);
+    setRightEmoji(null);
+  };
+
+  const handleRandom = () => {
+    const keys = Object.keys(VALID_COMBINATIONS);
+    const randomLeft = keys[Math.floor(Math.random() * keys.length)];
+    const partners = VALID_COMBINATIONS[randomLeft];
+    
+    // Add self to partners if not present (though usually is)
+    const validRight = [...partners, randomLeft];
+    const randomRight = validRight[Math.floor(Math.random() * validRight.length)];
+    
+    setLeftEmoji(randomLeft);
+    setRightEmoji(randomRight);
+  };
 
   return (
     <main className="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-gray-900 via-[#0a0a0a] to-black text-white p-4 md:p-8">
@@ -34,8 +52,22 @@ export default function Home() {
               Emoji <span className="bg-clip-text text-transparent bg-gradient-to-r from-brand-primary to-brand-secondary">Kitchen</span>
             </h1>
         </div>
-        <div className="text-sm text-gray-500">
-           Clone by Antigravity
+        
+        <div className="flex items-center gap-3">
+            <button 
+                onClick={handleRandom}
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 transition-all font-medium text-sm"
+            >
+                <Dice5 className="w-4 h-4" />
+                Random
+            </button>
+            <button 
+                onClick={handleClear}
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-all font-medium text-sm"
+            >
+                <Trash2 className="w-4 h-4" />
+                Clear
+            </button>
         </div>
       </header>
 
@@ -61,6 +93,7 @@ export default function Home() {
                 side="left" 
                 selected={leftEmoji} 
                 onSelect={setLeftEmoji} 
+                validOptions={leftOptions} 
             />
         </div>
 

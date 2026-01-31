@@ -163,9 +163,8 @@ for (const [id, emoji] of emojis) {
         }
     }
     
-    // Strip VS16
-    const cleanEmoji = emoji.replace(/\uFE0F/g, '');
-    targetCat.emojis.push(cleanEmoji);
+    // Keep VS16 to match API canonical forms
+    targetCat.emojis.push(emoji);
 }
 
 // 3. Build Connectivity Map (String -> String[])
@@ -176,17 +175,17 @@ for (const [leftId, rightIndices] of connectivity) {
     const leftEmoji = emojis.get(leftId);
     if (!leftEmoji) continue;
     
-    const cleanLeft = leftEmoji.replace(/\uFE0F/g, '');
+    // Don't strip VS16
     const partners = [];
     
     for (const rId of rightIndices) {
         const rightEmoji = emojis.get(rId);
         if (rightEmoji) {
-            partners.push(rightEmoji.replace(/\uFE0F/g, ''));
+            partners.push(rightEmoji);
         }
     }
     
-    validCombinations[cleanLeft] = partners;
+    validCombinations[leftEmoji] = partners;
 }
 
 // --- Output Generation ---

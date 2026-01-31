@@ -5,6 +5,4 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function stripVS16(str: string): string {
-    return str.replace(/\uFE0F/g, '');
-}
+
