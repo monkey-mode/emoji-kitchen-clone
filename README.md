@@ -5,8 +5,6 @@
 
 A high-fidelity implementation of Google's **Emoji Kitchen**, built from first principles. This project reverse-engineers the internal Tenor API to provide real-time, high-quality emoji mashups in a premium interface.
 
-![App Preview](./public/preview.png)
-
 ## ✨ Features
 
 - **Reverse Engineered Core**: Built by decoding Google's `protobuf` data (`emoji_kitchen_pairs.pb`) to map the entire connectivity graph of 100,000+ combinations.
