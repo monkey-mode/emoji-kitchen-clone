@@ -3,7 +3,7 @@
 import { EmojiPicker } from '@/components/EmojiPicker';
 import { Mixer } from '@/components/Mixer';
 import { VALID_COMBINATIONS } from '@/lib/emojis';
-import { Dice5, Sparkles, Trash2 } from 'lucide-react';
+import { Dice5, Github, Sparkles, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Home() {
@@ -38,6 +38,30 @@ export default function Home() {
     
     setLeftEmoji(randomLeft);
     setRightEmoji(randomRight);
+  };
+
+  const handleRandomLeft = () => {
+    const keys = Object.keys(VALID_COMBINATIONS);
+    const randomLeft = keys[Math.floor(Math.random() * keys.length)];
+    setLeftEmoji(randomLeft);
+  };
+
+  const handleRandomRight = () => {
+    if (leftEmoji) {
+        // Pick valid partner for current left
+        const partners = VALID_COMBINATIONS[leftEmoji] || [];
+        const validOptions = [...partners, leftEmoji];
+        const randomRight = validOptions[Math.floor(Math.random() * validOptions.length)];
+        setRightEmoji(randomRight);
+    } else {
+        // Pick random globally
+        const keys = Object.keys(VALID_COMBINATIONS);
+        const randomLeft = keys[Math.floor(Math.random() * keys.length)];
+        const partners = VALID_COMBINATIONS[randomLeft];
+        const validRight = [...partners, randomLeft];
+        const randomRight = validRight[Math.floor(Math.random() * validRight.length)];
+        setRightEmoji(randomRight);
+    }
   };
 
   return (
@@ -86,9 +110,18 @@ export default function Home() {
 
         {/* Left Picker (order-2 on mobile) */}
         <div className="lg:order-1 flex flex-col gap-4">
-            <h2 className="text-xl font-medium text-brand-primary/80 px-2 flex items-center gap-2">
-                Base Emoji
-            </h2>
+            <div className="flex items-center justify-between px-2">
+                <h2 className="text-xl font-medium text-brand-primary/80 flex items-center gap-2">
+                    Base Emoji
+                </h2>
+                <button 
+                    onClick={handleRandomLeft}
+                    className="p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors"
+                    title="Random Base Emoji"
+                >
+                    <Dice5 className="w-5 h-5" />
+                </button>
+            </div>
             <EmojiPicker 
                 side="left" 
                 selected={leftEmoji} 
@@ -99,9 +132,18 @@ export default function Home() {
 
         {/* Right Picker (order-3) */}
         <div className="lg:order-3 flex flex-col gap-4">
-            <h2 className="text-xl font-medium text-brand-secondary/80 px-2 flex items-center gap-2">
-                Mixer Emoji
-            </h2>
+             <div className="flex items-center justify-between px-2">
+                <h2 className="text-xl font-medium text-brand-secondary/80 flex items-center gap-2">
+                    Mixer Emoji
+                </h2>
+                <button 
+                    onClick={handleRandomRight}
+                    className="p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors"
+                    title="Random Mixer Emoji"
+                >
+                    <Dice5 className="w-5 h-5" />
+                </button>
+            </div>
             <EmojiPicker 
                 side="right" 
                 selected={rightEmoji} 
@@ -112,8 +154,17 @@ export default function Home() {
 
       </div>
 
-      <footer className="max-w-6xl mx-auto mt-20 py-8 border-t border-white/5 text-center text-gray-600 text-sm">
-        Powered by Google's Emoji Kitchen API via Tenor
+      <footer className="max-w-6xl mx-auto mt-20 py-8 border-t border-white/5 flex flex-col items-center gap-4 text-gray-600 text-sm">
+        <p>Powered by Google's Emoji Kitchen API via Tenor</p>
+        <a 
+            href="https://github.com/monkey-mode/emoji-kitchen-clone" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-gray-500 hover:text-white transition-colors"
+        >
+            <Github className="w-4 h-4" />
+            View on GitHub
+        </a>
       </footer>
     </main>
   );
