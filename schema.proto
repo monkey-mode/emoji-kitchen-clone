@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+// Top-level structure based on raw decode
+message EmojiDatabase {
+  repeated EmojiDefinition emojis = 1;
+  repeated ConnectivityRule connectivity = 2;
+  repeated CategoryDefinition categories = 3; // Inferred from previous context
+}
+
+message EmojiDefinition {
+  string emoji = 1;
+  int32 index = 2;
+}
+
+message ConnectivityRule {
+  int32 left_emoji_index = 1;
+  // This was the field showing as "string" in raw decode.
+  // Defining it as repeated int32 with packed=true (default in proto3)
+  // tells protoc to interpret the bytes as a list of varints.
+  repeated int32 right_emoji_indexes = 2 [packed = true]; 
+}
+
+message CategoryDefinition {
+  // Placeholder based on assumed structure, likely string name and ID
+  string name = 1;
+  int32 startIndex = 2; // Guessing structure
+}
